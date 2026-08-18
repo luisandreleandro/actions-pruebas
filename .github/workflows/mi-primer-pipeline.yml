@@ -1,0 +1,23 @@
+name: Mi Primer Pipeline
+
+on:
+  push:
+    branches:
+      - main # Se ejecutará cada vez que haya un push a la rama main
+
+# 2. Los Jobs: ¿Qué tareas vamos a hacer?
+jobs:
+  saludar-y-revisar:
+    # 3. El Runner: La máquina virtual de GitHub
+    runs-on: ubuntu-latest
+
+    # 4. Los Steps: La receta paso a paso
+    steps:
+      - name: Paso 1 - Clonar el código en la máquina virtual
+        uses: actions/checkout@v4
+
+      - name: Paso 2 - Imprimir un mensaje en la consola
+        run: echo "¡Hola! Este es mi primer pipeline ejecutándose automáticamente."
+
+      - name: Paso 3 - Listar qué archivos hay en la máquina virtual
+        run: ls -la
